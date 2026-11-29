@@ -3,14 +3,20 @@ require_once __DIR__.'/../../app/layout.php';
 require_role('customer');
 page_start('Beranda','customer','Dashboard','customer-home-page');
 $categories = [
-    ['Rumah & Bangunan', '🏠'],
-    ['Kebersihan', '🧹'],
-    ['Teknologi', '💻'],
-    ['Kendaraan', '🚗'],
+    ['Rumah & Bangunan', '🏠', 'rumah-bangunan'],
+    ['Kebersihan', '🧹', 'kebersihan'],
+    ['Teknologi', '💻', 'teknologi'],
+    ['Kendaraan', '🚗', 'kendaraan'],
 ];
+$categoryIds = [];
 $providers = [];
 $providerLoadError = '';
 if ($pdo instanceof PDO) {
+    $categoryQuery = $pdo->query('SELECT id, slug FROM categories');
+    foreach ($categoryQuery->fetchAll() as $category) {
+        $categoryIds[$category['slug']] = (int) $category['id'];
+    }
+
     $providerQuery = $pdo->query(
         "SELECT provider.id, provider.name, service.title AS service_title,
                 category.name AS category_name, service.base_price,
@@ -75,8 +81,16 @@ if ($pdo instanceof PDO) {
             <a href="/public/customer/jelajahi-layanan.php">Lihat semua <span aria-hidden="true">›</span></a>
         </div>
         <div class="home-categories">
-            <?php foreach ($categories as $index => [$label, $icon]): ?>
-                <a class="home-category" href="/public/customer/jelajahi-layanan.php">
+            <?php foreach ($categories as $index => [$label, $icon, $slug]): ?>
+                <?php
+                $categoryUrl = '/public/customer/jelajahi-layanan.php';
+                if ($slug === 'rumah-bangunan') {
+                    $categoryUrl = '/public/customer/penyedia-rumah.php';
+                } elseif (isset($categoryIds[$slug])) {
+                    $categoryUrl .= '?category=' . $categoryIds[$slug];
+                }
+                ?>
+                <a class="home-category" href="<?= e($categoryUrl) ?>">
                     <span class="home-category-icon home-category-icon-<?= $index + 1 ?>" aria-hidden="true"><?= e($icon) ?></span>
                     <span><?= e($label) ?></span>
                 </a>

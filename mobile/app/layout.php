@@ -27,11 +27,13 @@ function page_start(
             ['Pesanan', '/public/customer/pesanan.php'],
             ['Chat', '/public/customer/chat.php'],
             ['Profil', '/public/customer/profil.php'],
+            ['Edit Profil', '/public/customer/edit-profil.php'],
         ],
         'provider' => [
             ['Dashboard', '/public/provider/dashboard.php'],
             ['Pesanan', '/public/provider/pesanan.php'],
             ['Layanan', '/public/provider/layanan.php'],
+            ['Lokasi usaha', '/public/provider/profil.php'],
             ['Pendapatan', '/public/provider/pendapatan.php'],
         ],
         'admin' => [
@@ -162,7 +164,14 @@ function mobile_bottom_nav(): void
 ?>
     <nav class="mobile-bottom-nav" aria-label="Navigasi utama">
         <?php foreach ($items as [$label, $href, $icon]): ?>
-            <?php $isActive = $currentPath === parse_url($href, PHP_URL_PATH); ?>
+            <?php
+            $hrefPath = parse_url($href, PHP_URL_PATH);
+            $isActive = $currentPath === $hrefPath
+                || (
+                    $currentPath === '/public/customer/edit-profil.php'
+                    && $hrefPath === '/public/customer/profil.php'
+                );
+            ?>
             <a
                 href="<?= e($href) ?>"
                 class="<?= $isActive ? 'active' : '' ?>"

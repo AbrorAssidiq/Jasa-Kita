@@ -66,4 +66,93 @@ document.addEventListener('DOMContentLoaded', () => {
             button.setAttribute('aria-pressed', String(isVisible));
         });
     });
+
+    const nearbyForm = document.getElementById('provider-nearby-form');
+    const nearbyButton = document.getElementById('provider-nearby-button');
+    const nearbyStatus = document.getElementById('provider-nearby-status');
+
+    if (nearbyForm && nearbyButton && nearbyStatus) {
+        nearbyButton.addEventListener('click', () => {
+            if (!navigator.geolocation) {
+                nearbyStatus.textContent = 'Peramban ini tidak mendukung akses lokasi.';
+                return;
+            }
+
+            nearbyButton.disabled = true;
+            nearbyStatus.textContent = 'Meminta izin lokasi perangkat...';
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    document.getElementById('customer-latitude').value =
+                        String(position.coords.latitude);
+                    document.getElementById('customer-longitude').value =
+                        String(position.coords.longitude);
+                    nearbyForm.requestSubmit();
+                },
+                (error) => {
+                    const messages = {
+                        1: 'Akses lokasi ditolak. Izinkan lokasi pada pengaturan peramban lalu coba kembali.',
+                        2: 'Lokasi perangkat tidak dapat ditentukan. Periksa GPS atau jaringan Anda.',
+                        3: 'Permintaan lokasi terlalu lama. Coba kembali.',
+                    };
+                    nearbyStatus.textContent =
+                        messages[error.code] || 'Lokasi tidak dapat diakses. Coba kembali.';
+                    nearbyButton.disabled = false;
+                },
+                { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
+            );
+        });
+    }
+
+    const providerLocationButton = document.getElementById('provider-use-location');
+    const providerLocationStatus = document.getElementById('provider-location-status');
+    const providerLocationName = document.getElementById('provider-location-name');
+    const providerLatitude = document.getElementById('provider-latitude');
+    const providerLongitude = document.getElementById('provider-longitude');
+
+    if (
+        providerLocationButton
+        && providerLocationStatus
+        && providerLocationName
+        && providerLatitude
+        && providerLongitude
+    ) {
+        providerLocationName.addEventListener('input', () => {
+            if (providerLocationName.value.trim() !== providerLocationName.dataset.savedLocation) {
+                providerLatitude.value = '';
+                providerLongitude.value = '';
+                providerLocationStatus.textContent =
+                    'Area layanan berubah. Ambil titik GPS baru sebelum menyimpan.';
+            }
+        });
+
+        providerLocationButton.addEventListener('click', () => {
+            if (!navigator.geolocation) {
+                providerLocationStatus.textContent = 'Peramban ini tidak mendukung akses lokasi.';
+                return;
+            }
+
+            providerLocationButton.disabled = true;
+            providerLocationStatus.textContent = 'Meminta izin lokasi perangkat...';
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    providerLatitude.value = String(position.coords.latitude);
+                    providerLongitude.value = String(position.coords.longitude);
+                    providerLocationStatus.textContent =
+                        'Titik GPS berhasil diambil. Simpan perubahan untuk membagikan jarak kepada pelanggan.';
+                    providerLocationButton.disabled = false;
+                },
+                (error) => {
+                    const messages = {
+                        1: 'Akses lokasi ditolak. Izinkan lokasi pada pengaturan peramban lalu coba kembali.',
+                        2: 'Lokasi perangkat tidak dapat ditentukan. Periksa GPS atau jaringan Anda.',
+                        3: 'Permintaan lokasi terlalu lama. Coba kembali.',
+                    };
+                    providerLocationStatus.textContent =
+                        messages[error.code] || 'Lokasi tidak dapat diakses. Coba kembali.';
+                    providerLocationButton.disabled = false;
+                },
+                { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
+            );
+        });
+    }
 });
