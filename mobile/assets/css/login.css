@@ -87,7 +87,7 @@
     margin:0;
     color:#315b91;
     text-align:center;
-    font-size:14px;
+    font-size:13px;
     line-height:1.7
 }
 .login-card {
@@ -100,13 +100,13 @@
 .login-card h1 {
     margin:12px 0 8px;
     color:var(--navy);
-    font:800 clamp(28px,3vw,36px)/1.2 Manrope,sans-serif;
+    font:800 clamp(26px,2.8vw,32px)/1.2 Manrope,sans-serif;
     letter-spacing:-1.1px
 }
 .login-description {
     margin:0 0 28px;
     color:var(--muted);
-    font-size:14px;
+    font-size:13px;
     line-height:1.7
 }
 .login-form {
@@ -123,7 +123,7 @@
     min-height:50px;
     padding:13px 15px;
     background:#fbfdff;
-    font-size:14px
+    font-size:13px
 }
 .password-input-wrap {
     position:relative
@@ -140,7 +140,7 @@
     border:0;
     background:transparent;
     color:var(--blue);
-    font:700 12px "DM Sans",sans-serif;
+    font:700 12px var(--font-body);
     cursor:pointer
 }
 .password-toggle:focus-visible {
@@ -154,14 +154,14 @@
     margin-top:3px;
     border-radius:12px;
     background:linear-gradient(110deg,#2368d8,#347feb);
-    font-size:14px;
+    font-size:13px;
     box-shadow:0 10px 24px rgba(35,104,216,.22)
 }
 .login-register {
     margin:23px 0 0;
     color:var(--muted);
     text-align:center;
-    font-size:13px
+    font-size:12px
 }
 .login-register a {
     color:var(--blue);
@@ -181,7 +181,7 @@
     width:100%;
     min-height:50px;
     border-radius:12px;
-    font-size:14px
+    font-size:13px
 }
 .login-divider {
     display:flex;
@@ -275,7 +275,7 @@
         padding:27px 22px 30px
     }
 .login-card h1 {
-        font-size:28px
+    font-size:26px
     }
 .login-description {
         margin-bottom:22px;
@@ -293,4 +293,52 @@
 .login-role-links {
         gap:8px
     }
+}
+@media(min-width:561px) {
+.login-page.mobile-only .page-shell {
+    max-width:none;
+    padding:12px;
+}
+.login-page.mobile-only .login-layout {
+    width:100%;
+    min-height:0;
+    grid-template-columns:minmax(0,1fr);
+    border-radius:22px;
+}
+.login-page.mobile-only .login-visual {
+    gap:12px;
+    padding:20px 18px 14px;
+}
+.login-page.mobile-only .login-logo {
+    width:66px;
+    height:66px;
+    border-radius:18px;
+}
+.login-page.mobile-only .login-hero {
+    border-radius:18px;
+}
+.login-page.mobile-only .login-visual-copy {
+    font-size:12px;
+}
+.login-page.mobile-only .login-card {
+    padding:27px 22px 30px;
+}
+.login-page.mobile-only .login-card h1 {
+    font-size:26px;
+}
+.login-page.mobile-only .login-description {
+    margin-bottom:22px;
+}
+.login-page.mobile-only .login-form .field {
+    margin-bottom:17px;
+}
+.login-page.mobile-only .login-register {
+    margin-top:20px;
+}
+.login-page.mobile-only .login-divider {
+    margin:18px 0;
+}
+.login-page.mobile-only .login-role-links {
+    gap:8px;
+}
 }

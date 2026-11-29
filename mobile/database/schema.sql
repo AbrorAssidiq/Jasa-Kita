@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS users (
  name VARCHAR(120) NOT NULL,
  email VARCHAR(190) NOT NULL UNIQUE,
  phone VARCHAR(30) NULL,
+ location VARCHAR(120) NULL,
  password_hash VARCHAR(255) NOT NULL,
  role ENUM('customer','provider','admin') NOT NULL DEFAULT 'customer',
  provider_status ENUM('not_applied','pending','approved','rejected') NOT NULL DEFAULT 'not_applied',
