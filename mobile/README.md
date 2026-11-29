@@ -14,7 +14,9 @@
 ## Akun
 Daftar akun melalui halaman Daftar. Akun baru dibuat sebagai Customer. Peran Provider dan Admin tidak dapat dipilih melalui pendaftaran publik.
 
+Pengunjung dapat memilih **Lanjutkan sebagai Pengunjung** pada halaman Masuk untuk membuka halaman publik tanpa akun. Akses ke halaman khusus Customer, Provider, dan Admin tetap memerlukan sesi akun dengan peran yang sesuai.
+
 ## Catatan penting
-Paket ini adalah fondasi UI dan routing 85 halaman, bukan sistem produksi yang seluruh alur bisnisnya telah selesai. Login dan registrasi terhubung ke tabel users. Halaman lainnya menyediakan struktur tampilan awal dan belum menyimpan seluruh aksi bisnis. Pembayaran gateway, OTP SMS/WhatsApp, chat real-time, refund, payout/split settlement, upload dokumen, dan notifikasi membutuhkan implementasi backend serta kredensial penyedia layanan. Admin harus dibuat secara aman melalui proses provisioning terpisah, bukan pendaftaran publik.
+Paket ini adalah fondasi UI dan routing 88 halaman, bukan sistem produksi yang seluruh alur bisnisnya telah selesai. Login dan registrasi terhubung ke tabel users. Halaman lainnya menyediakan struktur tampilan awal dan belum menyimpan seluruh aksi bisnis. Pembayaran gateway, OTP SMS/WhatsApp, chat real-time, refund, payout/split settlement, upload dokumen, dan notifikasi membutuhkan implementasi backend serta kredensial penyedia layanan. Admin harus dibuat secara aman melalui proses provisioning terpisah, bukan pendaftaran publik.
 
 Komisi bisnis yang ditampilkan sebagai kebijakan: 3% selama tiga bulan pertama sejak peluncuran resmi, kemudian 5%. Tidak ada fitur dompet internal pada fase awal. Pembayaran material terpisah dari pembayaran jasa dan setiap perubahan harga harus memperoleh persetujuan baru pelanggan.
