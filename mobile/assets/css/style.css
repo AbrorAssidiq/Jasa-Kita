@@ -317,6 +317,7 @@ a {
 }
 .field input,.field select,.field textarea {
     width:100%;
+    min-height:44px;
     padding:13px 14px;
     border:1px solid #dbe4ef;
     border-radius:9px;
@@ -467,7 +468,7 @@ a {
     --blue2: #3b82f6;
     --ice: #eff6ff;
     --ink: #1b2b42;
-    --muted: #68788d;
+    --muted: #5f6f85;
     --line: #e3eaf3;
     --white: #fff;
     --shadow: 0 16px 42px rgba(27, 59, 101, .09);
@@ -562,7 +563,7 @@ body  {
     white-space: nowrap;
 }
 .btn  {
-    min-height: 42px;
+    min-height: 44px;
     border-radius: 11px;
     padding: 11px 17px;
     font-size: 13px;
@@ -589,7 +590,7 @@ body  {
     border-color: #cbd8e8;
 }
 .btn-sm  {
-    min-height: 38px;
+    min-height: 44px;
     padding: 9px 14px;
 }
 .mobile-menu  {
@@ -769,7 +770,7 @@ body  {
         gap: 9px;
     }
 .top-actions .btn  {
-        min-height: 35px;
+        min-height: 44px;
         padding: 8px 10px;
         font-size: 11px;
     }
@@ -777,6 +778,8 @@ body  {
         display: none;
     }
 .mobile-menu  {
+        min-width: 44px;
+        min-height: 44px;
         margin-left: 0;
         padding: 7px;
         font-size: 21px;
@@ -816,6 +819,10 @@ body  {
 .customer-profile-page .section-heading p {
         margin: 6px 0 0;
     }
+.guest-profile-page .section-heading,
+.guest-categories-page .section-heading {
+        margin-bottom: 16px;
+    }
 .hero  {
         min-height: 350px;
         padding: 28px 23px;
@@ -847,7 +854,8 @@ body  {
 .mobile-bottom-nav {
 display: none;
 }
-.customer-home-page .page-shell {
+.customer-home-page .page-shell,
+.guest-home-page .page-shell {
 width: min(100%, 1080px);
 padding-top: 30px;
 }
@@ -865,7 +873,7 @@ gap: 16px;
 }
 .home-eyebrow {
 color: var(--blue);
-font-size: 10px;
+font-size: 11px;
 font-weight: 800;
 letter-spacing: 1.25px;
 }
@@ -920,11 +928,12 @@ color: var(--blue);
 }
 .home-search-action {
 margin-left: auto;
+min-height: 44px;
 padding: 7px 12px;
 border-radius: 9px;
 background: var(--blue);
 color: var(--white);
-font-size: 11px;
+font-size: 12px;
 font-weight: 700;
 }
 .home-promo {
@@ -969,7 +978,7 @@ max-width: 500px;
 text-shadow: 0 1px 5px rgba(8, 39, 84, .28);
 }
 .home-promo-copy > span {
-font-size: 9px;
+font-size: 10px;
 font-weight: 700;
 letter-spacing: 1px;
 opacity: .8;
@@ -989,6 +998,7 @@ line-height: 1.6;
 }
 .home-promo-copy a {
 display: inline-flex;
+min-height: 44px;
 align-items: center;
 gap: 8px;
 margin-top: 12px;
@@ -1023,9 +1033,13 @@ color: var(--navy);
 font: 800 16px Manrope, sans-serif;
 }
 .home-section-heading a {
+display: inline-flex;
+min-height: 44px;
+align-items: center;
 flex: 0 0 auto;
+padding: 0 6px;
 color: var(--blue);
-font-size: 11px;
+font-size: 12px;
 font-weight: 700;
 }
 .home-section-heading a span {
@@ -1050,7 +1064,7 @@ border: 1px solid var(--line);
 border-radius: 15px;
 background: var(--white);
 color: var(--ink);
-font-size: 11px;
+font-size: 12px;
 font-weight: 700;
 line-height: 1.35;
 text-align: center;
@@ -1111,7 +1125,7 @@ font: 700 13px Manrope, sans-serif;
 .home-provider-empty p {
 margin: 4px 0 0;
 color: var(--muted);
-font-size: 11px;
+font-size: 12px;
 line-height: 1.5;
 }
 @media (max-width: 850px) {
@@ -1132,6 +1146,9 @@ body.has-mobile-bottom-nav {
     box-shadow: 0 -7px 24px rgba(27, 59, 101, .08);
     backdrop-filter: blur(14px);
 }
+body[data-role="guest"] .mobile-bottom-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .mobile-bottom-nav a {
     display: flex;
     min-width: 0;
@@ -1141,8 +1158,8 @@ body.has-mobile-bottom-nav {
     justify-content: center;
     gap: 4px;
     border-radius: 11px;
-    color: #8795a8;
-    font-size: 9px;
+    color: #64748b;
+    font-size: 10px;
     font-weight: 600;
 }
 .mobile-bottom-nav svg {
@@ -1170,8 +1187,28 @@ body.has-mobile-bottom-nav {
 }
 }
 @media (max-width: 560px) {
-.customer-home-page .page-shell {
+.customer-home-page .page-shell,
+.guest-home-page .page-shell {
     padding: 4px 16px 35px;
+}
+.guest-profile-page .section-heading,
+.guest-categories-page .section-heading {
+    margin-bottom: 14px;
+}
+.guest-profile-card,
+.guest-profile-benefits {
+    padding: 16px;
+}
+.guest-profile-card h2,
+.guest-profile-benefits h2 {
+    font-size: 15px;
+}
+.guest-profile-actions {
+    width: 100%;
+    flex-direction: column;
+}
+.guest-profile-actions .btn {
+    width: 100%;
 }
 .customer-home {
     gap: 18px;
@@ -1211,7 +1248,7 @@ body.has-mobile-bottom-nav {
 .home-category {
     min-height: 96px;
     padding: 8px 5px;
-    font-size: 10px;
+    font-size: 11px;
 }
 .home-category-icon {
     width: 36px;
@@ -1220,7 +1257,10 @@ body.has-mobile-bottom-nav {
 }
 @media (max-width: 380px) {
     .home-promo-copy {
-        max-width: 42%;
+        max-width: 50%;
+    }
+    .home-promo-copy > span {
+        letter-spacing: .6px;
     }
     .home-promo-image {
         width: min(100%, 280px);
@@ -1267,7 +1307,7 @@ gap: 7px;
 overflow: hidden;
 margin: 0;
 color: var(--navy);
-font: 700 13px Manrope, sans-serif;
+font: 700 14px Manrope, sans-serif;
 text-overflow: ellipsis;
 white-space: nowrap;
 }
@@ -1277,27 +1317,27 @@ padding: 3px 6px;
 border-radius: 20px;
 background: #fff3d9;
 color: #96620a;
-font-size: 8px;
+font-size: 9px;
 font-weight: 700;
 }
 .home-provider-category {
 display: inline-block;
 margin-top: 6px;
 color: var(--blue);
-font-size: 10px;
+font-size: 11px;
 font-weight: 700;
 }
 .home-provider-info p {
 overflow: hidden;
 margin: 5px 0 8px;
 color: var(--muted);
-font-size: 11px;
+font-size: 12px;
 line-height: 1.45;
 text-overflow: ellipsis;
 }
 .home-provider-price {
 color: var(--ink);
-font-size: 10px;
+font-size: 12px;
 }
 @media (max-width: 560px) {
 .home-provider-list {
@@ -1307,6 +1347,28 @@ font-size: 10px;
 }
 .service-search-page .page-shell {
 width: min(100%, 1080px);
+}
+.guest-categories-page .page-shell {
+width: min(100%, 1080px);
+}
+.guest-category-layout {
+display: grid;
+gap: 22px;
+}
+.guest-service-action {
+display: inline-flex;
+min-height: 44px;
+align-items: center;
+margin-top: 10px;
+padding: 0 13px;
+border-radius: 10px;
+background: var(--ice);
+color: var(--blue);
+font-size: 11px;
+font-weight: 700;
+}
+.guest-service-action:hover {
+background: #deebff;
 }
 .service-search-layout {
 display: grid;
@@ -1333,7 +1395,7 @@ grid-column: 1 / -1;
 }
 .service-search-control label {
 color: var(--ink);
-font-size: 11px;
+font-size: 12px;
 font-weight: 700;
 }
 .service-search-input {
@@ -1375,7 +1437,7 @@ font: 12px var(--font-body);
 min-height: 38px;
 flex: 0 0 auto;
 padding: 8px 14px;
-font-size: 11px;
+font-size: 12px;
 }
 .service-search-control select {
 width: 100%;
@@ -1399,11 +1461,11 @@ gap: 15px;
 }
 .service-filter-actions .btn {
 min-height: 40px;
-font-size: 11px;
+font-size: 12px;
 }
 .service-filter-actions > a {
 color: var(--muted);
-font-size: 11px;
+font-size: 12px;
 font-weight: 600;
 }
 .service-nearby-control {
@@ -1417,14 +1479,14 @@ border-radius: 15px;
 background: var(--white);
 }
 .service-nearby-control .btn {
-min-height: 40px;
-font-size: 11px;
+min-height: 44px;
+font-size: 12px;
 }
 .service-nearby-help,
 .service-nearby-status {
 margin: 0;
 color: var(--muted);
-font-size: 10px;
+font-size: 11px;
 line-height: 1.5;
 }
 .service-nearby-status:not(:empty) {
@@ -1457,7 +1519,7 @@ font: 800 17px Manrope, sans-serif;
 .service-results-heading p {
 margin: 4px 0 0;
 color: var(--muted);
-font-size: 11px;
+font-size: 12px;
 }
 .service-result-list {
 display: grid;
@@ -1500,7 +1562,7 @@ min-width: 0;
 }
 .service-result-provider {
 color: var(--muted);
-font-size: 10px;
+font-size: 11px;
 font-weight: 600;
 }
 .service-result-title-row h3 {
@@ -1511,7 +1573,7 @@ font: 700 13px Manrope, sans-serif;
 .service-result-description {
 margin: 6px 0 9px;
 color: var(--muted);
-font-size: 11px;
+font-size: 12px;
 line-height: 1.5;
 }
 .service-result-meta {
@@ -1520,7 +1582,7 @@ flex-wrap: wrap;
 align-items: center;
 gap: 7px 13px;
 color: #64758c;
-font-size: 10px;
+font-size: 11px;
 }
 .service-result-meta strong {
 margin-left: auto;
@@ -1540,7 +1602,7 @@ font: 700 14px Manrope, sans-serif;
 .service-empty-state p {
 margin: 7px 0 0;
 color: var(--muted);
-font-size: 11px;
+font-size: 12px;
 }
 .provider-location-panel {
 max-width: 620px;
@@ -1611,14 +1673,14 @@ color: #795b1e;
     gap: 7px;
 }
 .service-search-input .btn {
-    min-height: 36px;
+    min-height: 44px;
     padding: 8px 11px;
 }
 .service-search-control select {
-    min-height: 40px;
+    min-height: 44px;
 }
 .service-filter-actions .btn {
-    min-height: 36px;
+    min-height: 44px;
 }
 .service-result-list {
     gap: 8px;
@@ -1935,6 +1997,11 @@ margin: 2px 0;
 margin: 0;
 line-height: 1.3;
 }
+.service-search-page .top-actions a[href="/public/auth/logout.php"],
+.customer-orders-page .top-actions a[href="/public/auth/logout.php"],
+.customer-chat-page .top-actions a[href="/public/auth/logout.php"] {
+display: none;
+}
 .chat-inbox {
 display: grid;
 gap: 8px;
@@ -2175,6 +2242,71 @@ line-height: 1.5;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
+}
+.guest-profile-content {
+    display: grid;
+    width: min(100%, 760px);
+    gap: 16px;
+    margin: 0 auto;
+}
+.guest-profile-card,
+.guest-profile-benefits {
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    background: var(--white);
+    box-shadow: 0 4px 16px rgba(27, 59, 101, .035);
+}
+.guest-profile-card {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+}
+.guest-profile-icon {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+    border-radius: 16px;
+    background: var(--ice);
+    color: var(--blue);
+}
+.guest-profile-icon svg {
+    width: 27px;
+    height: 27px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+.guest-profile-card h2,
+.guest-profile-benefits h2 {
+    margin: 0;
+    color: var(--navy);
+    font: 800 17px Manrope, sans-serif;
+}
+.guest-profile-card p {
+    max-width: 560px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+.guest-profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+}
+.guest-profile-benefits ul {
+    display: grid;
+    gap: 10px;
+    margin: 15px 0 0;
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
 }
 .profile-card {
     min-width: 0;
@@ -2446,7 +2578,7 @@ line-height: 1.5;
         display: none;
     }
     .mobile-only .top-actions .btn {
-        min-height: 35px;
+            min-height: 44px;
         padding: 8px 10px;
         font-size: 11px;
     }
@@ -2454,6 +2586,8 @@ line-height: 1.5;
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
         margin-left: 0;
         padding: 7px;
         font-size: 21px;
@@ -2537,6 +2671,9 @@ line-height: 1.5;
         box-shadow: 0 -7px 24px rgba(27, 59, 101, .08);
         backdrop-filter: blur(14px);
     }
+    .mobile-only.has-mobile-bottom-nav[data-role="guest"] .mobile-bottom-nav {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
     .mobile-only.has-mobile-bottom-nav .mobile-bottom-nav a {
         display: flex;
         min-width: 0;
@@ -2546,8 +2683,8 @@ line-height: 1.5;
         justify-content: center;
         gap: 4px;
         border-radius: 11px;
-        color: #8795a8;
-        font-size: 9px;
+        color: #64748b;
+        font-size: 10px;
         font-weight: 600;
     }
     .mobile-only.has-mobile-bottom-nav .mobile-bottom-nav svg {
@@ -2582,15 +2719,15 @@ line-height: 1.5;
     }
     .mobile-only .home-promo h2 {
         margin: 5px 0 4px;
-        font-size: 16px;
+            font-size: 17px;
     }
     .mobile-only .home-promo p {
-        font-size: 10px;
+            font-size: 11px;
         line-height: 1.45;
     }
     .mobile-only .home-promo-copy a {
         margin-top: 9px;
-        font-size: 10px;
+            font-size: 11px;
     }
     .mobile-only .home-promo-image {
         right: clamp(-70px, -15vw, -55px);
@@ -2599,7 +2736,7 @@ line-height: 1.5;
         height: auto;
     }
     .mobile-only .home-section-heading h2 {
-        font-size: 15px;
+            font-size: 16px;
     }
     .mobile-only .home-categories {
         gap: 8px;
@@ -2607,7 +2744,7 @@ line-height: 1.5;
     .mobile-only .home-category {
         min-height: 96px;
         padding: 8px 5px;
-        font-size: 10px;
+            font-size: 11px;
     }
     .mobile-only .home-category-icon {
         width: 36px;
@@ -2618,6 +2755,7 @@ line-height: 1.5;
         gap: 9px;
     }
     .mobile-only .service-search-page .page-shell,
+    .mobile-only.guest-categories-page .page-shell,
     .mobile-only .customer-orders-page .page-shell,
     .mobile-only .customer-chat-page .page-shell {
         width: 100%;
@@ -2646,14 +2784,14 @@ line-height: 1.5;
         gap: 7px;
     }
     .mobile-only .service-search-input .btn {
-        min-height: 36px;
+            min-height: 44px;
         padding: 8px 11px;
     }
     .mobile-only .service-search-control select {
-        min-height: 40px;
+            min-height: 44px;
     }
     .mobile-only .service-filter-actions .btn {
-        min-height: 36px;
+            min-height: 44px;
     }
     .mobile-only .service-filter-actions {
         justify-content: space-between;
@@ -2728,18 +2866,18 @@ line-height: 1.5;
     }
     .mobile-only .order-status {
         padding: 4px 7px;
-        font-size: 8px;
+        font-size: 10px;
         line-height: 1.2;
     }
     .mobile-only .order-reference {
-        font-size: 10px;
+            font-size: 11px;
         line-height: 1.2;
     }
     .mobile-only .order-card time,
     .mobile-only .order-provider-name,
     .mobile-only .order-service-info p,
     .mobile-only .order-card-footer {
-        font-size: 9px;
+        font-size: 11px;
         line-height: 1.25;
     }
     .mobile-only .order-card-body {
@@ -2776,7 +2914,7 @@ line-height: 1.5;
         font-size: 12px;
     }
     .mobile-only .conversation-preview {
-        font-size: 10px;
+            font-size: 11px;
     }
     .mobile-only .customer-profile {
         gap: 10px;
@@ -2798,11 +2936,11 @@ line-height: 1.5;
         font-size: 17px;
     }
     .mobile-only .profile-identity p {
-        font-size: 10px;
+            font-size: 11px;
     }
     .mobile-only .profile-edit-link {
         padding: 9px 10px;
-        font-size: 10px;
+            font-size: 11px;
     }
     .mobile-only .profile-member-since {
         right: 17px;
@@ -2815,7 +2953,7 @@ line-height: 1.5;
         padding: 13px 10px;
     }
     .mobile-only .profile-stat span {
-        font-size: 9px;
+            font-size: 11px;
     }
     .mobile-only .profile-stat strong {
         font-size: 19px;

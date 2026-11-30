@@ -20,7 +20,7 @@ function page_start(
         'guest' => [
             ['Beranda', '/public/guest/beranda.php'],
             ['Kategori', '/public/guest/kategori.php'],
-            ['Cara Kerja', '/public/guest/cara-kerja.php'],
+            ['Profil Saya', '/public/guest/profil.php'],
         ],
         'customer' => [
             ['Dashboard', '/public/customer/dashboard.php'],
@@ -56,6 +56,12 @@ function page_start(
         rel="stylesheet"
     >
     <link rel="stylesheet" href="/assets/css/style.css">
+    <?php if ($pageClass === 'guest-home-page'): ?>
+        <link
+            rel="stylesheet"
+            href="/assets/css/home.css?v=<?= filemtime(__DIR__ . '/../assets/css/home.css') ?>"
+        >
+    <?php endif; ?>
     <?php if ($pageClass === 'login-page'): ?>
         <link rel="stylesheet" href="/assets/css/login.css">
     <?php endif; ?>
@@ -141,13 +147,10 @@ function mobile_bottom_nav(): void
             ['Profil', '/public/customer/profil.php', 'profile'],
         ];
     } elseif (str_starts_with($scriptName, '/public/guest/')) {
-        $loginUrl = '/public/auth/login.php?role=customer';
         $items = [
             ['Beranda', '/public/guest/beranda.php', 'home'],
             ['Kategori', '/public/guest/kategori.php', 'categories'],
-            ['Pesanan', $loginUrl, 'orders'],
-            ['Chat', $loginUrl, 'chat'],
-            ['Profil', $loginUrl, 'profile'],
+            ['Profil Saya', '/public/guest/profil.php', 'profile'],
         ];
     } else {
         return;
