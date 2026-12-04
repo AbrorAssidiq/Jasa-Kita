@@ -71,11 +71,13 @@ if ($pdo instanceof PDO) {
 
         if ($searchTerm !== '') {
             $conditions[] = "(provider.name LIKE :provider_name ESCAPE '!'
+                OR provider.business_name LIKE :provider_business_name ESCAPE '!'
                 OR service.title LIKE :service_title ESCAPE '!'
                 OR category.name LIKE :category_name ESCAPE '!')";
             $escapedSearch = strtr($searchTerm, ['!' => '!!', '%' => '!%', '_' => '!_']);
             $searchPattern = '%' . $escapedSearch . '%';
             $parameters['provider_name'] = $searchPattern;
+            $parameters['provider_business_name'] = $searchPattern;
             $parameters['service_title'] = $searchPattern;
             $parameters['category_name'] = $searchPattern;
         }
@@ -89,7 +91,8 @@ if ($pdo instanceof PDO) {
         }
 
         $serviceQuery = $pdo->prepare(
-            "SELECT provider.name AS provider_name, provider.email, provider.location,
+            "SELECT COALESCE(NULLIF(provider.business_name, ''), provider.name) AS provider_name,
+                    provider.email, provider.location,
                     service.title AS service_title, service.description,
                     service.base_price, category.name AS category_name,
                     CASE WHEN provider.email LIKE '%@example.test' THEN 1 ELSE 0 END AS is_demo
@@ -97,7 +100,7 @@ if ($pdo instanceof PDO) {
              JOIN services AS service ON service.provider_id = provider.id
              LEFT JOIN categories AS category ON category.id = service.category_id
              WHERE " . implode(' AND ', $conditions) . "
-             ORDER BY provider.name, service.title
+             ORDER BY COALESCE(NULLIF(provider.business_name, ''), provider.name), service.title
              LIMIT 50"
         );
         $serviceQuery->execute($parameters);
@@ -195,7 +198,7 @@ section_heading(
                                     <h3><?= e($service['service_title']) ?></h3>
                                 </div>
                                 <?php if ($service['is_demo']): ?>
-                                    <span class="home-provider-demo">Demo</span>
+                                    <span class="home-provider-demo" aria-label="Akun contoh">Contoh</span>
                                 <?php endif; ?>
                             </div>
                             <?php if (!empty($service['description'])): ?>

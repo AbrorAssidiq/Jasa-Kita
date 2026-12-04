@@ -10,9 +10,10 @@ $requestedRole = $_SERVER['REQUEST_METHOD'] === 'POST'
     ? ($_POST['requested_role'] ?? '')
     : ($_GET['role'] ?? '');
 
-if (!is_string($requestedRole) || !in_array($requestedRole, ['customer', 'provider'], true)) {
+if (!is_string($requestedRole) || !in_array($requestedRole, ['customer', 'provider', 'admin'], true)) {
     $requestedRole = '';
 }
+$adminLoginPage = $requestedRole === 'admin';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $identifier = trim($_POST['identifier'] ?? '');
@@ -51,11 +52,35 @@ unset($_SESSION['auth_notice']);
 page_start('Masuk', 'guest', '', 'login-page');
 ?>
 <section class="login-layout" aria-labelledby="login-title">
+    <a
+    class="login-brand-bar"
+    href="<?= $adminLoginPage ? '/' : '/public/guest/beranda.php' ?>"
+    aria-label="<?= $adminLoginPage ? 'Portal Admin Jasa Kita' : 'Jasa Kita - beranda' ?>"
+    >
+        <img
+            class="login-brand-logo"
+            src="/assets/img/logo.png"
+            alt="Logo Jasa Kita"
+            width="48"
+            height="48"
+        >
+        <span class="login-brand-name" aria-hidden="true">
+            <span>JASA</span><span>KITA</span>
+        </span>
+    </a>
+    <div class="login-illustration" aria-hidden="true">
+        <img
+            src="/assets/img/hero-transparent.png"
+            alt=""
+            width="280"
+            height="187"
+        >
+    </div>
     <div class="login-visual">
         <a
             class="login-logo"
-            href="/public/guest/beranda.php"
-            aria-label="Jasa Kita - beranda"
+            href="<?= $adminLoginPage ? '/' : '/public/guest/beranda.php' ?>"
+            aria-label="<?= $adminLoginPage ? 'Portal Admin Jasa Kita' : 'Jasa Kita - beranda' ?>"
         >
             <img
                 src="/assets/img/logo.png"
@@ -64,50 +89,64 @@ page_start('Masuk', 'guest', '', 'login-page');
                 height="640"
             >
         </a>
-        <div class="login-hero">
-            <img
-                src="/assets/img/hero.png"
-                alt="Penyedia jasa Jasa Kita di depan bengkel"
-                width="1536"
-                height="1024"
-            >
-        </div>
         <p class="login-visual-copy">
             Temukan tenaga ahli yang tepat untuk setiap kebutuhan.
         </p>
     </div>
 
     <div class="login-card">
-        <span class="eyebrow">JASA KITA</span>
+        <nav class="auth-switch" aria-label="Pilih halaman autentikasi">
+            <a href="<?= $adminLoginPage ? '/public/auth/login.php?role=admin' : '/public/auth/login.php' ?>" aria-current="page"><?= $adminLoginPage ? 'Masuk Admin' : 'Masuk' ?></a>
+            <?php if (!$adminLoginPage): ?>
+                <a href="/public/auth/register.php">Daftar akun</a>
+            <?php endif; ?>
+        </nav>
         <h1 id="login-title">Selamat datang kembali</h1>
         <p class="login-description">
-            Jelajahi layanan sebagai pengunjung, atau masuk untuk mengelola akun Pelanggan dan Provider.
+            <?= $requestedRole === 'admin'
+                ? 'Masuk ke dashboard pengelola Jasa Kita.'
+                : 'Masuk sebagai Pelanggan, Provider, atau Admin.' ?>
         </p>
 
         <?php if ($authNotice !== ''): ?>
             <div class="notice" role="alert"><?= e($authNotice) ?></div>
         <?php endif; ?>
 
-        <form class="guest-access" method="post" action="/public/auth/guest.php">
-            <button class="btn btn-primary guest-access-button" type="submit">
-                Lanjutkan sebagai Pengunjung
-            </button>
-        </form>
+        <?php if (!$adminLoginPage): ?>
+            <form class="guest-access" method="post" action="/public/auth/guest.php">
+                <button class="btn btn-primary guest-access-button" type="submit">
+                    Lanjutkan sebagai Pengunjung
+                </button>
+            </form>
+        <?php endif; ?>
 
         <div class="login-divider">
             <span>atau masuk dengan akun</span>
         </div>
 
-        <div class="login-role-links" aria-label="Pilih jenis akun">
-            <a
-                class="<?= $requestedRole === 'customer' ? 'active' : '' ?>"
-                href="/public/auth/login.php?role=customer"
-            >Masuk sebagai Pelanggan</a>
-            <a
-                class="<?= $requestedRole === 'provider' ? 'active' : '' ?>"
-                href="/public/auth/login.php?role=provider"
-            >Masuk sebagai Provider</a>
-        </div>
+        <?php if ($adminLoginPage): ?>
+            <div class="login-role-links admin-only" aria-label="Jenis akun">
+                <a class="active" href="/public/auth/login.php?role=admin" aria-current="page">Admin</a>
+            </div>
+        <?php else: ?>
+            <div class="login-role-links" aria-label="Pilih jenis akun">
+                <a
+                    class="<?= $requestedRole === 'customer' ? 'active' : '' ?>"
+                    href="/public/auth/login.php?role=customer"
+                    aria-label="Masuk sebagai Pelanggan"
+                >Pelanggan</a>
+                <a
+                    class="<?= $requestedRole === 'provider' ? 'active' : '' ?>"
+                    href="/public/auth/login.php?role=provider"
+                    aria-label="Masuk sebagai Provider"
+                >Provider</a>
+                <a
+                    class="<?= $requestedRole === 'admin' ? 'active' : '' ?>"
+                    href="/public/auth/login.php?role=admin"
+                    aria-label="Masuk sebagai Admin"
+                >Admin</a>
+            </div>
+        <?php endif; ?>
 
         <form class="login-form" method="post" data-confirm>
             <?php if (!empty($error)): ?>
@@ -150,12 +189,19 @@ page_start('Masuk', 'guest', '', 'login-page');
             </div>
             <button class="btn btn-primary login-submit" type="submit"><?= $requestedRole === 'provider'
                 ? 'Masuk sebagai Provider'
-                : ($requestedRole === 'customer' ? 'Masuk sebagai Pelanggan' : 'Masuk') ?></button>
+                : ($requestedRole === 'admin'
+                    ? 'Masuk sebagai Admin'
+                    : ($requestedRole === 'customer' ? 'Masuk sebagai Pelanggan' : 'Masuk')) ?></button>
         </form>
 
-        <p class="login-register">
-            Belum punya akun? <a href="/public/auth/register.php">Daftar sekarang</a>
-        </p>
+        <a class="login-forgot-link" href="/public/auth/forgot-password.php">
+            Lupa kata sandi?
+        </a>
+        <?php if (!$adminLoginPage): ?>
+            <p class="login-register">
+                Belum punya akun? <a href="/public/auth/register.php">Daftar sekarang</a>
+            </p>
+        <?php endif; ?>
     </div>
 </section>
 <?php page_end(); ?>

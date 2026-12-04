@@ -32,7 +32,7 @@ section_heading('GUEST · JASA KITA','Kenali penyedia sebelum memesan','Lihat ri
 <div class="panel" data-reveal>
     <h3>Ruang informasi
     </h3>
-    <p style="font-size:13px;color:#718096;line-height:1.8">Bagian ini disiapkan untuk menampilkan data dan tindakan khusus sesuai alur halaman. Data operasional belum diisi dengan contoh fiktif.
+    <p>Bagian ini disiapkan untuk menampilkan data dan tindakan khusus sesuai alur halaman. Data operasional belum diisi dengan contoh fiktif.
     </p>
     <div class="notice">Integrasi pembayaran, OTP, chat real-time, notifikasi, dan pencairan dana memerlukan layanan eksternal serta konfigurasi lanjutan.
     </div>

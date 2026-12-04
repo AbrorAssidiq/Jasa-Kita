@@ -31,6 +31,43 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const adminMenuToggle = document.querySelector('[data-admin-menu-toggle]');
+    const adminSidebar = document.getElementById('admin-sidebar');
+    const adminMenuClose = document.querySelector('[data-admin-menu-close]');
+
+    if (adminMenuToggle && adminSidebar) {
+        const closeAdminMenu = () => {
+            document.body.classList.remove('admin-sidebar-open');
+            adminMenuToggle.setAttribute('aria-expanded', 'false');
+            adminMenuToggle.setAttribute('aria-label', 'Buka navigasi Admin');
+        };
+
+        adminMenuToggle.addEventListener('click', () => {
+            const isOpen = document.body.classList.toggle('admin-sidebar-open');
+            adminMenuToggle.setAttribute('aria-expanded', String(isOpen));
+            adminMenuToggle.setAttribute(
+                'aria-label',
+                isOpen ? 'Tutup navigasi Admin' : 'Buka navigasi Admin'
+            );
+        });
+
+        adminSidebar.addEventListener('click', (event) => {
+            if (event.target instanceof Element && event.target.closest('a')) {
+                closeAdminMenu();
+            }
+        });
+
+        if (adminMenuClose) {
+            adminMenuClose.addEventListener('click', closeAdminMenu);
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeAdminMenu();
+            }
+        });
+    }
+
     document.querySelectorAll('form[data-confirm]').forEach((form) => {
         form.addEventListener('submit', (event) => {
             if (!form.reportValidity()) {

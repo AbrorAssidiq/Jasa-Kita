@@ -31,7 +31,7 @@ section_heading(
 
 <div class="panel" data-reveal>
     <h3>Ruang informasi</h3>
-    <p style="font-size: 13px; color: #718096; line-height: 1.8">
+    <p>
         Bagian ini disiapkan untuk menampilkan data dan tindakan khusus sesuai alur halaman.
         Data operasional belum diisi dengan contoh fiktif.
     </p>

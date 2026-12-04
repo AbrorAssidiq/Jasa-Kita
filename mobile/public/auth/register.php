@@ -26,7 +26,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
     }
 }
 
-page_start('Daftar', 'guest');
+page_start('Daftar', 'guest', '', 'register-page');
+?>
+<nav class="auth-switch" aria-label="Pilih halaman autentikasi">
+    <a href="/public/auth/login.php">Masuk</a>
+    <a href="/public/auth/register.php" aria-current="page">Daftar akun</a>
+</nav>
+<?php
 section_heading(
     'Mulai dari sini',
     'Buat akun Jasa Kita',

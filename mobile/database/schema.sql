@@ -3,6 +3,8 @@ USE jasa_kita;
 CREATE TABLE IF NOT EXISTS users (
  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
  name VARCHAR(120) NOT NULL,
+ business_name VARCHAR(150) NULL,
+ business_image_path VARCHAR(255) NULL,
  email VARCHAR(190) NOT NULL UNIQUE,
  phone VARCHAR(30) NULL,
  location VARCHAR(120) NULL,
@@ -13,7 +15,21 @@ CREATE TABLE IF NOT EXISTS users (
  provider_status ENUM('not_applied','pending','approved','rejected') NOT NULL DEFAULT 'not_applied',
  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+CREATE TABLE IF NOT EXISTS password_resets (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ user_id BIGINT UNSIGNED NULL,
+ token_hash CHAR(64) NULL UNIQUE,
+ request_ip VARCHAR(45) NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ expires_at DATETIME NULL,
+ used_at DATETIME NULL,
+ INDEX idx_password_resets_ip_created (request_ip, created_at),
+ INDEX idx_password_resets_user_created (user_id, created_at),
+ FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+);
 ALTER TABLE users
+ ADD COLUMN IF NOT EXISTS business_name VARCHAR(150) NULL AFTER name,
+ ADD COLUMN IF NOT EXISTS business_image_path VARCHAR(255) NULL AFTER business_name,
  ADD COLUMN IF NOT EXISTS latitude DECIMAL(10,7) NULL AFTER location,
  ADD COLUMN IF NOT EXISTS longitude DECIMAL(10,7) NULL AFTER latitude;
 CREATE TABLE IF NOT EXISTS categories (
@@ -53,7 +69,12 @@ INSERT IGNORE INTO categories(name,slug,description) VALUES
 ('Kebersihan','kebersihan','Layanan kebersihan rumah dan area kerja'),
 ('Teknologi','teknologi','Komputer, jaringan, dan kebutuhan digital'),
 ('Kendaraan','kendaraan','Servis dan perawatan kendaraan'),
-('Acara & Hiburan','acara-hiburan','Kebutuhan acara dan hiburan');
+('Acara & Hiburan','acara-hiburan','Kebutuhan acara dan hiburan'),
+('Kecantikan & Perawatan Diri','kecantikan-perawatan-diri','Layanan perawatan rambut, rias, dan kecantikan'),
+('Kesehatan & Kebugaran','kesehatan-kebugaran','Layanan kebugaran dan pendampingan kesehatan non-medis'),
+('Pendidikan & Kursus','pendidikan-kursus','Les privat, pelatihan, dan kursus keterampilan'),
+('Makanan & Katering','makanan-katering','Jasa memasak, penyediaan makanan, dan katering'),
+('Pindahan & Logistik','pindahan-logistik','Jasa pindahan, pengangkutan, dan pengiriman barang');
 
 INSERT IGNORE INTO users(name,email,phone,location,password_hash,role,provider_status) VALUES
 ('Udara Sejuk Service','demo.udara-sejuk@example.test','081200000001','Jakarta','$2y$10$B6T5bRX39OoOldIaVbpaKepM9MZtOd906tVRxTxeKSOzu9vgz5IVa','provider','approved'),

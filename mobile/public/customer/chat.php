@@ -20,7 +20,8 @@ $previewByService = [
 if ($pdo instanceof PDO) {
     $customerId = (int) (current_user()['id'] ?? 0);
     $conversationQuery = $pdo->prepare(
-        'SELECT provider.id AS provider_id, provider.name AS provider_name,
+        'SELECT provider.id AS provider_id,
+                COALESCE(NULLIF(provider.business_name, \'\'), provider.name) AS provider_name,
                 provider.email AS provider_email, provider.location,
                 service.title AS service_title, order_record.status,
                 order_record.created_at
@@ -96,7 +97,7 @@ section_heading('CUSTOMER · JASA KITA','Pesan','Lihat percakapan terkait provid
                             <div class="conversation-provider">
                                 <h3><?= e($conversation['provider_name']) ?></h3>
                                 <?php if (str_ends_with($conversation['provider_email'], '@example.test')): ?>
-                                    <span class="home-provider-demo">Demo</span>
+                                    <span class="home-provider-demo" aria-label="Akun contoh">Contoh</span>
                                 <?php endif; ?>
                             </div>
                             <time datetime="<?= e($createdAt->format(DateTimeInterface::ATOM)) ?>"><?= e($timeLabel) ?></time>

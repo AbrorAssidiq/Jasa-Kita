@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__.'/../../app/layout.php';
+require_once __DIR__.'/../../app/home_helpers.php';
 
 if (!function_exists('home_icon')) {
     function home_icon(string $name, string $class = ''): string
@@ -27,17 +28,16 @@ if (!function_exists('home_icon')) {
 page_start('Beranda', 'guest', 'Beranda', 'guest-home-page');
 
 $providers = [];
-$categoryIds = [];
+$categories = [];
 $providerLoadError = '';
 if ($pdo instanceof PDO) {
-    $categoryQuery = $pdo->query('SELECT id, slug FROM categories');
-    foreach ($categoryQuery->fetchAll() as $category) {
-        $categoryIds[$category['slug']] = (int) $category['id'];
-    }
+    $categories = $pdo->query('SELECT id, name, slug FROM categories ORDER BY name')->fetchAll();
 
     $providerQuery = $pdo->query(
-        "SELECT provider.name, service.title AS service_title,
-                category.name AS category_name, service.base_price,
+        "SELECT COALESCE(NULLIF(provider.business_name, ''), provider.name) AS name,
+                provider.location, service.title AS service_title,
+                category.name AS category_name, category.slug AS category_slug,
+                service.base_price,
                 CASE WHEN provider.email LIKE '%@example.test' THEN 1 ELSE 0 END AS is_demo
          FROM users AS provider
          JOIN services AS service ON service.provider_id = provider.id
@@ -51,7 +51,7 @@ if ($pdo instanceof PDO) {
                WHERE active_service.provider_id = provider.id
                  AND active_service.status = 'active'
            )
-         ORDER BY provider.name
+         ORDER BY COALESCE(NULLIF(provider.business_name, ''), provider.name)
          LIMIT 3"
     );
     $providers = $providerQuery->fetchAll();
@@ -59,12 +59,6 @@ if ($pdo instanceof PDO) {
     $providerLoadError = 'Data penyedia jasa tidak dapat dimuat. Periksa koneksi database.';
 }
 
-$categories = [
-    ['Rumah & Bangunan', 'home', 'rumah-bangunan'],
-    ['Kebersihan', 'sparkles', 'kebersihan'],
-    ['Teknologi', 'laptop', 'teknologi'],
-    ['Kendaraan', 'car', 'kendaraan'],
-];
 ?>
 <div class="home-app">
     <section class="home-greeting" data-reveal>
@@ -83,7 +77,7 @@ $categories = [
         <input
             type="search"
             name="q"
-            placeholder="Cari servis AC, kebersihan, ..."
+            placeholder="Contoh: servis AC, katering, pindahan"
             aria-label="Cari layanan jasa"
         >
         <button class="home-search-button" type="submit" aria-label="Cari layanan">
@@ -91,47 +85,58 @@ $categories = [
         </button>
     </form>
 
-    <section class="home-section" aria-labelledby="guest-home-categories-title" data-reveal>
-        <div class="home-section-heading">
-            <div>
-                <span class="home-eyebrow">KATEGORI</span>
-                <h2 id="guest-home-categories-title">Layanan populer</h2>
-            </div>
-            <a href="/public/guest/kategori.php">Lihat semua <?= home_icon('arrow-right') ?></a>
-        </div>
-        <div class="home-categories">
-            <?php foreach ($categories as [$label, $icon, $slug]): ?>
-                <?php
-                $categoryUrl = '/public/guest/kategori.php';
-                if (isset($categoryIds[$slug])) {
-                    $categoryUrl .= '?category=' . $categoryIds[$slug];
-                }
-                ?>
-                <a class="home-category" href="<?= e($categoryUrl) ?>">
-                    <span class="home-category-icon" aria-hidden="true"><?= home_icon($icon) ?></span>
-                    <span><?= e($label) ?></span>
-                </a>
-            <?php endforeach; ?>
-        </div>
-    </section>
-
     <section class="home-promo" data-reveal>
         <div class="home-promo-copy">
-            <span>JASA BERKUALITAS</span>
-            <h2>Tenaga ahli,<br>harga transparan.</h2>
-            <p>Bandingkan penyedia, cek layanan, lalu pesan dengan tenang.</p>
+            <span>PILIH SESUAI KEBUTUHAN</span>
+            <h2>Cari jasa yang tepat, dengan harga jelas.</h2>
+            <p>Bandingkan jenis layanan, area penyedia, dan harga awal sebelum memilih.</p>
             <a class="home-promo-cta" href="/public/guest/kategori.php">
-                Jelajahi layanan <?= home_icon('arrow-right') ?>
+                Lihat semua layanan <?= home_icon('arrow-right') ?>
             </a>
         </div>
         <img class="home-promo-image" src="/assets/img/hero-transparent.png" alt="" width="280" height="187">
     </section>
 
+    <section class="home-section" aria-labelledby="guest-home-categories-title" data-reveal>
+        <div class="home-section-heading">
+            <div>
+                <span class="home-eyebrow">KATEGORI</span>
+                <h2 id="guest-home-categories-title">Jelajahi berdasarkan kebutuhan</h2>
+            </div>
+            <a href="/public/guest/kategori.php">Lihat semua <?= home_icon('arrow-right') ?></a>
+        </div>
+        <?php if ($categories === []): ?>
+            <div class="notice" role="alert">Kategori layanan belum dapat dimuat. Periksa koneksi database.</div>
+        <?php else: ?>
+        <div class="home-categories">
+            <?php foreach ($categories as $category): ?>
+                <?php
+                if ($category['slug'] === 'rumah-bangunan') {
+                    $categoryUrl = '/public/guest/penyedia-rumah.php';
+                } elseif ($category['slug'] === 'kebersihan') {
+                    $categoryUrl = '/public/guest/penyedia-kebersihan.php';
+                } elseif ($category['slug'] === 'teknologi') {
+                    $categoryUrl = '/public/guest/penyedia-teknologi.php';
+                } elseif ($category['slug'] === 'kendaraan') {
+                    $categoryUrl = '/public/guest/penyedia-kendaraan.php';
+                } else {
+                    $categoryUrl = '/public/guest/kategori.php?category=' . (int) $category['id'];
+                }
+                ?>
+                <a class="home-category" href="<?= e($categoryUrl) ?>">
+                    <span class="home-category-icon"><?= homepage_category_icon($category['slug']) ?></span>
+                    <span><?= e($category['name']) ?></span>
+                </a>
+            <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
+    </section>
+
     <section class="home-section" aria-labelledby="guest-home-providers-title" data-reveal>
         <div class="home-section-heading">
             <div>
-                <span class="home-eyebrow">TERVERIFIKASI</span>
-                <h2 id="guest-home-providers-title">Penyedia terbaik</h2>
+                <span class="home-eyebrow">LAYANAN AKTIF</span>
+                <h2 id="guest-home-providers-title">Layanan dari penyedia</h2>
             </div>
             <a href="/public/guest/kategori.php">Lihat semua <?= home_icon('arrow-right') ?></a>
         </div>
@@ -150,24 +155,25 @@ $categories = [
             <div class="home-provider-list">
                 <?php foreach ($providers as $provider): ?>
                     <article class="home-provider-card">
-                        <span class="home-provider-avatar" aria-hidden="true"><?= e(strtoupper(substr($provider['name'], 0, 1))) ?></span>
+                        <span class="home-provider-avatar"><?= homepage_category_icon($provider['category_slug'] ?? '') ?></span>
                         <div class="home-provider-info">
                             <div class="home-provider-heading">
                                 <h3><?= e($provider['name']) ?></h3>
                                 <?php if ($provider['is_demo']): ?>
-                                    <span class="home-provider-demo">Demo</span>
+                                    <span class="home-provider-demo" aria-label="Akun contoh">Contoh</span>
                                 <?php else: ?>
                                     <span class="home-provider-verified"><?= home_icon('check') ?> Terverifikasi</span>
                                 <?php endif; ?>
                             </div>
                             <span class="home-provider-category"><?= e($provider['category_name'] ?? 'Layanan jasa') ?></span>
                             <p class="home-provider-service"><?= e($provider['service_title']) ?></p>
+                            <span class="home-provider-location"><?= home_icon('compass') ?> <?= e($provider['location'] ?: 'Lokasi belum dicantumkan') ?></span>
                             <div class="home-provider-footer">
                                 <span class="home-provider-price">Rp <?= e(number_format((float) $provider['base_price'], 0, ',', '.')) ?> <small>/ mulai</small></span>
                                 <a
                                     class="home-provider-cta"
-                                    href="/public/guest/kategori.php?q=<?= e(rawurlencode($provider['name'])) ?>"
-                                >Lihat</a>
+                                    href="/public/guest/kategori.php?q=<?= e(rawurlencode($provider['service_title'])) ?>"
+                                >Lihat layanan</a>
                             </div>
                         </div>
                     </article>
@@ -179,15 +185,15 @@ $categories = [
     <section class="home-trust" aria-label="Keunggulan Jasa Kita" data-reveal>
         <div class="home-trust-item">
             <span class="home-trust-icon" aria-hidden="true"><?= home_icon('shield') ?></span>
-            <span>Penyedia terverifikasi</span>
+            <span>Akun penyedia disetujui</span>
         </div>
         <div class="home-trust-item">
             <span class="home-trust-icon" aria-hidden="true"><?= home_icon('card') ?></span>
-            <span>Harga transparan</span>
+            <span>Harga awal ditampilkan</span>
         </div>
         <div class="home-trust-item">
-            <span class="home-trust-icon" aria-hidden="true"><?= home_icon('chat') ?></span>
-            <span>Chat langsung</span>
+            <span class="home-trust-icon" aria-hidden="true"><?= home_icon('compass') ?></span>
+            <span>Pilihan kategori jelas</span>
         </div>
     </section>
 </div>

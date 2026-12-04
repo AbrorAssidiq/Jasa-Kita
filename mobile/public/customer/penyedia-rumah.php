@@ -95,11 +95,13 @@ if ($pdo instanceof PDO) {
 
         if ($searchTerm !== '') {
             $conditions[] = "(provider.name LIKE :provider_name ESCAPE '!'
+                OR provider.business_name LIKE :provider_business_name ESCAPE '!'
                 OR service.title LIKE :service_title ESCAPE '!'
                 OR service.description LIKE :service_description ESCAPE '!')";
             $escapedSearch = strtr($searchTerm, ['!' => '!!', '%' => '!%', '_' => '!_']);
             $searchPattern = '%' . $escapedSearch . '%';
             $parameters['provider_name'] = $searchPattern;
+            $parameters['provider_business_name'] = $searchPattern;
             $parameters['service_title'] = $searchPattern;
             $parameters['service_description'] = $searchPattern;
         }
@@ -131,10 +133,11 @@ if ($pdo instanceof PDO) {
         }
 
         $orderBy = $nearestMode
-            ? 'distance_km IS NULL, distance_km, provider.name, service.title'
-            : 'provider.name, service.title';
+            ? 'distance_km IS NULL, distance_km, COALESCE(NULLIF(provider.business_name, \'\'), provider.name), service.title'
+            : 'COALESCE(NULLIF(provider.business_name, \'\'), provider.name), service.title';
         $providerQuery = $pdo->prepare(
-            "SELECT provider.name AS provider_name, provider.location,
+            "SELECT COALESCE(NULLIF(provider.business_name, ''), provider.name) AS provider_name,
+                    provider.location,
                     service.title AS service_title, service.description,
                     service.base_price,
                     CASE WHEN provider.email LIKE '%@example.test' THEN 1 ELSE 0 END AS is_demo,
@@ -255,7 +258,7 @@ section_heading(
                                     <h3><?= e($provider['service_title']) ?></h3>
                                 </div>
                                 <?php if ($provider['is_demo']): ?>
-                                    <span class="home-provider-demo">Demo</span>
+                                    <span class="home-provider-demo" aria-label="Akun contoh">Contoh</span>
                                 <?php endif; ?>
                             </div>
                             <?php if (!empty($provider['description'])): ?>

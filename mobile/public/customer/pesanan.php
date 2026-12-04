@@ -27,7 +27,8 @@ if ($pdo instanceof PDO) {
     $ordersQuery = $pdo->prepare(
         'SELECT order_record.id, order_record.status, order_record.total, order_record.created_at,
                 service.title AS service_title, category.name AS category_name,
-                provider.name AS provider_name, provider.email AS provider_email,
+                COALESCE(NULLIF(provider.business_name, \'\'), provider.name) AS provider_name,
+                provider.email AS provider_email,
                 provider.location
          FROM orders AS order_record
          JOIN services AS service ON service.id = order_record.service_id
@@ -108,7 +109,7 @@ section_heading('CUSTOMER · JASA KITA','Pesanan saya','Pantau status dan riwaya
                                     <span class="order-provider-name">
                                         <?= e($order['provider_name']) ?>
                                         <?php if (str_ends_with($order['provider_email'], '@example.test')): ?>
-                                            <span class="home-provider-demo">Demo</span>
+                                            <span class="home-provider-demo" aria-label="Akun contoh">Contoh</span>
                                         <?php endif; ?>
                                     </span>
                                     <h3><?= e($order['service_title']) ?></h3>
