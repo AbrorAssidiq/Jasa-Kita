@@ -1,43 +1,19 @@
 <?php
-require_once __DIR__.'/../../app/layout.php';
+require_once __DIR__ . '/../../app/layout.php';
+require_once __DIR__ . '/../../app/admin_helpers.php';
 require_role('admin');
-page_start('Pesan masuk','admin','');
-section_heading('ADMIN · JASA KITA','Pusat pesan','Tinjau laporan dan pesan dari pengguna.');
-?>
-<div class="grid">
-    <article class="card" data-reveal>
-        <div class="card-icon">✦
-        </div>
-        <h3>Kontrol operasional
-        </h3>
-        <p>Tinjau aktivitas sesuai kewenangan pengelola.
-        </p><a class="card-link" href="#">Pelajari lebih lanjut →</a>
-    </article>
-    <article class="card" data-reveal>
-        <div class="card-icon">⌁
-        </div>
-        <h3>Keputusan tercatat
-        </h3>
-        <p>Lakukan pemeriksaan dengan jejak tindak lanjut.
-        </p><a class="card-link" href="#">Pelajari lebih lanjut →</a>
-    </article>
-    <article class="card" data-reveal>
-        <div class="card-icon">✓
-        </div>
-        <h3>Data terstruktur
-        </h3>
-        <p>Gunakan ringkasan untuk memantau platform.
-        </p><a class="card-link" href="#">Pelajari lebih lanjut →</a>
-    </article>
-</div>
-<div class="panel" data-reveal>
-    <h3>Ruang informasi
-    </h3>
-    <p style="font-size:13px;color:#718096;line-height:1.8">Bagian ini disiapkan untuk menampilkan data dan tindakan khusus sesuai alur halaman. Data operasional belum diisi dengan contoh fiktif.
-    </p>
-    <div class="notice">Integrasi pembayaran, OTP, chat real-time, notifikasi, dan pencairan dana memerlukan layanan eksternal serta konfigurasi lanjutan.
-    </div>
-</div>
-<?php
+page_start('Pengaduan', 'admin');
+
+admin_render_module_page(
+    'Layanan bantuan',
+    'Pengaduan',
+    'Tinjau pesan dan laporan yang masuk dari pengguna.',
+    'Kotak masuk belum ditampilkan',
+    'Halaman ini belum mengambil pesan atau pengaduan dari database. Belum ada laporan pengguna yang ditampilkan sebagai data nyata.',
+    [
+        ['Data pesanan', '/public/admin/pesanan.php', 'Buka pesanan untuk memeriksa konteks layanan.'],
+        ['Data pelanggan', '/public/admin/pengguna.php?role=customer', 'Buka area pengelolaan pelanggan.'],
+    ]
+);
 page_end();
 ?>

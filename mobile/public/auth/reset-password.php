@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../../app/layout.php';
 
+$isAdminAuthFlow = ($_GET['role'] ?? $_POST['role'] ?? '') === 'admin';
 header('Referrer-Policy: no-referrer');
 header('Cache-Control: no-store, private');
 
@@ -77,7 +78,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $pdo->commit();
                         $_SESSION['auth_notice'] =
                             'Kata sandi berhasil diubah. Silakan masuk dengan kata sandi baru.';
-                        header('Location: /public/auth/login.php');
+                        header(
+                            'Location: /public/auth/login.php'
+                            . ($isAdminAuthFlow ? '?role=admin' : '')
+                        );
                         exit;
                     }
                 }
@@ -114,7 +118,12 @@ if (!$canReset && $error === '') {
     $error = 'Tautan reset tidak valid atau sudah kedaluwarsa.';
 }
 
-page_start('Buat kata sandi baru', 'guest');
+page_start(
+    'Buat kata sandi baru',
+    $isAdminAuthFlow ? 'admin' : 'guest',
+    '',
+    $isAdminAuthFlow ? 'admin-auth-page' : ''
+);
 section_heading(
     'BANTUAN AKUN',
     'Buat kata sandi baru',
@@ -128,6 +137,9 @@ section_heading(
     <form class="form" method="post">
         <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
         <input type="hidden" name="token" value="<?= e($token) ?>">
+        <?php if ($isAdminAuthFlow): ?>
+            <input type="hidden" name="role" value="admin">
+        <?php endif; ?>
         <div class="field">
             <label for="new-password">Kata sandi baru</label>
             <input
@@ -154,10 +166,14 @@ section_heading(
     </form>
 <?php else: ?>
     <p class="login-register">
-        <a href="/public/auth/forgot-password.php">Minta tautan reset yang baru</a>
+        <a href="<?= $isAdminAuthFlow
+            ? '/public/auth/forgot-password.php?role=admin'
+            : '/public/auth/forgot-password.php' ?>">Minta tautan reset yang baru</a>
     </p>
 <?php endif; ?>
 <p class="login-register">
-    <a href="/public/auth/login.php">Kembali ke halaman Masuk</a>
+    <a href="<?= $isAdminAuthFlow
+        ? '/public/auth/login.php?role=admin'
+        : '/public/auth/login.php' ?>">Kembali ke halaman Masuk</a>
 </p>
 <?php page_end(); ?>

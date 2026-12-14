@@ -9,11 +9,15 @@ function page_start(
 ): void {
     $user = current_user();
     $scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
+    $isAdminLoginPage = $role === 'admin' && $pageClass === 'login-page';
+    $isAdminAuthPage = $role === 'admin'
+        && in_array($pageClass, ['login-page', 'admin-auth-page'], true);
     $showMobileNav = in_array($role, ['guest', 'customer', 'provider'], true)
         && !str_starts_with($scriptName, '/public/auth/');
     $bodyClasses = array_filter([
         $role === 'admin' ? 'admin-panel' : 'mobile-only',
         $pageClass,
+        $isAdminLoginPage ? 'admin-login-page' : '',
         $showMobileNav ? 'has-mobile-bottom-nav' : '',
     ]);
     $adminMenuItems = [
@@ -48,6 +52,7 @@ function page_start(
         $adminPageKey = match ($scriptFile) {
             'dashboard.php' => 'dashboard',
             'pesanan.php' => ($_GET['status'] ?? '') === 'cancelled' ? 'cancellations' : 'orders',
+            'detail-pesanan.php' => 'orders',
             'pengguna.php', 'detail-pengguna.php' => ($_GET['role'] ?? '') === 'provider' ? 'providers' : 'customers',
             'verifikasi.php', 'detail-verifikasi.php' => 'providers',
             'layanan.php', 'detail-layanan.php', 'kategori.php' => 'services',
@@ -114,13 +119,16 @@ function page_start(
             href="/assets/css/home.css?v=<?= filemtime(__DIR__ . '/../assets/css/home.css') ?>"
         >
     <?php endif; ?>
-    <?php if ($pageClass === 'login-page'): ?>
-        <link rel="stylesheet" href="/assets/css/login.css">
+    <?php if (in_array($pageClass, ['login-page', 'admin-auth-page'], true)): ?>
+        <link
+            rel="stylesheet"
+            href="/assets/css/login.css?v=<?= filemtime(__DIR__ . '/../assets/css/login.css') ?>"
+        >
     <?php endif; ?>
 </head>
 <body<?= $bodyClasses ? ' class="' . e(implode(' ', $bodyClasses)) . '"' : '' ?> data-role="<?= e($role) ?>">
     <a class="skip-link" href="#main-content">Lewati ke konten</a>
-    <?php if ($role === 'admin'): ?>
+    <?php if ($role === 'admin' && !$isAdminAuthPage): ?>
         <header class="admin-topbar">
             <a class="admin-brand" href="/public/admin/dashboard.php">
                 <img src="/assets/img/logo.png" alt="" width="40" height="40">
@@ -165,7 +173,7 @@ function page_start(
         </aside>
         <button class="admin-sidebar-backdrop" type="button" aria-label="Tutup navigasi Admin" data-admin-menu-close></button>
         <div class="admin-main">
-    <?php else: ?>
+    <?php elseif (!$isAdminAuthPage): ?>
     <header class="topbar">
         <a
             class="brand"
@@ -212,7 +220,9 @@ function page_start(
 
 function page_end(): void
 {
-    $isAdmin = (current_user()['role'] ?? '') === 'admin';
+    $scriptFile = basename($_SERVER['SCRIPT_NAME'] ?? '');
+    $isAdminShell = (current_user()['role'] ?? '') === 'admin'
+        && !in_array($scriptFile, ['login.php', 'forgot-password.php', 'reset-password.php'], true);
 ?>
     </main>
     <footer class="footer">
@@ -220,7 +230,7 @@ function page_end(): void
         <span>Temukan jasa. Percayakan pekerjaan. Selesaikan bersama.</span>
     </footer>
     <?php mobile_bottom_nav(); ?>
-    <?php if ($isAdmin): ?>
+    <?php if ($isAdminShell): ?>
         </div>
     <?php endif; ?>
     <script src="/assets/js/app.js"></script>

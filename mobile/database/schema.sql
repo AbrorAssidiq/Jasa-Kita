@@ -64,6 +64,16 @@ CREATE TABLE IF NOT EXISTS orders (
  FOREIGN KEY(provider_id) REFERENCES users(id),
  FOREIGN KEY(service_id) REFERENCES services(id)
 );
+CREATE TABLE IF NOT EXISTS admin_order_notes (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ order_id BIGINT UNSIGNED NOT NULL,
+ admin_id BIGINT UNSIGNED NOT NULL,
+ note TEXT NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ INDEX idx_admin_order_notes_order_created (order_id, created_at),
+ FOREIGN KEY(order_id) REFERENCES orders(id) ON DELETE CASCADE,
+ FOREIGN KEY(admin_id) REFERENCES users(id)
+);
 INSERT IGNORE INTO categories(name,slug,description) VALUES
 ('Rumah & Bangunan','rumah-bangunan','Perbaikan, renovasi, dan perawatan rumah'),
 ('Kebersihan','kebersihan','Layanan kebersihan rumah dan area kerja'),

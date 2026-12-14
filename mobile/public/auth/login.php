@@ -49,7 +49,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $authNotice = $_SESSION['auth_notice'] ?? '';
 unset($_SESSION['auth_notice']);
 
-page_start('Masuk', 'guest', '', 'login-page');
+page_start(
+    $adminLoginPage ? 'Masuk Admin' : 'Masuk',
+    $adminLoginPage ? 'admin' : 'guest',
+    '',
+    'login-page'
+);
 ?>
 <section class="login-layout" aria-labelledby="login-title">
     <a
@@ -89,24 +94,32 @@ page_start('Masuk', 'guest', '', 'login-page');
                 height="640"
             >
         </a>
-        <p class="login-visual-copy">
-            Temukan tenaga ahli yang tepat untuk setiap kebutuhan.
-        </p>
+        <?php if ($adminLoginPage): ?>
+            <p class="login-visual-eyebrow">PORTAL WEB JASA KITA</p>
+            <h2 class="login-visual-title">Kelola layanan dengan lebih terarah.</h2>
+            <p class="login-visual-copy">
+                Akses pengelolaan pesanan, pengguna, layanan, dan laporan dalam satu tempat.
+            </p>
+        <?php else: ?>
+            <p class="login-visual-copy">
+                Temukan tenaga ahli yang tepat untuk setiap kebutuhan.
+            </p>
+        <?php endif; ?>
     </div>
 
     <div class="login-card">
-        <nav class="auth-switch" aria-label="Pilih halaman autentikasi">
-            <a href="<?= $adminLoginPage ? '/public/auth/login.php?role=admin' : '/public/auth/login.php' ?>" aria-current="page"><?= $adminLoginPage ? 'Masuk Admin' : 'Masuk' ?></a>
-            <?php if (!$adminLoginPage): ?>
+        <?php if (!$adminLoginPage): ?>
+            <nav class="auth-switch" aria-label="Pilih halaman autentikasi">
+                <a href="/public/auth/login.php" aria-current="page">Masuk</a>
                 <a href="/public/auth/register.php">Daftar akun</a>
-            <?php endif; ?>
-        </nav>
-        <h1 id="login-title">Selamat datang kembali</h1>
-        <p class="login-description">
-            <?= $requestedRole === 'admin'
-                ? 'Masuk ke dashboard pengelola Jasa Kita.'
-                : 'Masuk sebagai Pelanggan, Provider, atau Admin.' ?>
-        </p>
+            </nav>
+        <?php else: ?>
+            <p class="login-eyebrow">AKSES KHUSUS ADMINISTRATOR</p>
+        <?php endif; ?>
+        <h1 id="login-title"><?= $adminLoginPage ? 'Masuk ke Portal Admin' : 'Selamat datang kembali' ?></h1>
+        <p class="login-description"><?= $adminLoginPage
+            ? 'Gunakan akun Admin Anda untuk membuka panel pengelolaan Jasa Kita.'
+            : 'Masuk sebagai Pelanggan, Provider, atau Admin.' ?></p>
 
         <?php if ($authNotice !== ''): ?>
             <div class="notice" role="alert"><?= e($authNotice) ?></div>
@@ -120,15 +133,10 @@ page_start('Masuk', 'guest', '', 'login-page');
             </form>
         <?php endif; ?>
 
-        <div class="login-divider">
-            <span>atau masuk dengan akun</span>
-        </div>
-
-        <?php if ($adminLoginPage): ?>
-            <div class="login-role-links admin-only" aria-label="Jenis akun">
-                <a class="active" href="/public/auth/login.php?role=admin" aria-current="page">Admin</a>
+        <?php if (!$adminLoginPage): ?>
+            <div class="login-divider">
+                <span>atau masuk dengan akun</span>
             </div>
-        <?php else: ?>
             <div class="login-role-links" aria-label="Pilih jenis akun">
                 <a
                     class="<?= $requestedRole === 'customer' ? 'active' : '' ?>"
@@ -194,7 +202,12 @@ page_start('Masuk', 'guest', '', 'login-page');
                     : ($requestedRole === 'customer' ? 'Masuk sebagai Pelanggan' : 'Masuk')) ?></button>
         </form>
 
-        <a class="login-forgot-link" href="/public/auth/forgot-password.php">
+        <a
+            class="login-forgot-link"
+            href="<?= $adminLoginPage
+                ? '/public/auth/forgot-password.php?role=admin'
+                : '/public/auth/forgot-password.php' ?>"
+        >
             Lupa kata sandi?
         </a>
         <?php if (!$adminLoginPage): ?>

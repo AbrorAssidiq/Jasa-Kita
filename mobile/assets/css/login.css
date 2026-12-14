@@ -385,3 +385,183 @@
 .login-page.mobile-only .login-register {
     margin:10px 0 0;
 }
+
+.login-page.admin-panel {
+    background:
+        radial-gradient(ellipse at 82% 10%,#e0edff 0,transparent 36%),
+        linear-gradient(145deg,#f7f9fc,#eef3f9);
+}
+.login-page.admin-panel .page-shell {
+    width:100%;
+    max-width:none;
+    padding:clamp(24px,5vw,64px);
+}
+.admin-login-page .login-layout {
+    width:min(1120px,100%);
+    min-height:min(680px,calc(100vh - 128px));
+    grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+    border-color:#e4eaf2;
+    border-radius:24px;
+    box-shadow:0 28px 80px rgba(20,45,79,.14);
+}
+.admin-login-page .login-brand-bar,
+.admin-login-page .login-illustration {
+    display:none;
+}
+.admin-login-page .login-visual {
+    grid-column:1;
+    grid-row:1;
+    min-height:100%;
+    align-items:flex-start;
+    justify-content:center;
+    gap:25px;
+    padding:clamp(38px,5vw,68px);
+    overflow:hidden;
+    background:linear-gradient(150deg,#123361,#1757a4 58%,#287be0);
+    text-align:left;
+}
+.admin-login-page .login-visual:before {
+    top:auto;
+    bottom:-210px;
+    left:auto;
+    right:-180px;
+    width:430px;
+    height:430px;
+    border-color:rgba(255,255,255,.16);
+}
+.admin-login-page .login-visual:after {
+    position:absolute;
+    z-index:-1;
+    top:50px;
+    right:-150px;
+    width:300px;
+    height:300px;
+    border:1px solid rgba(255,255,255,.13);
+    border-radius:50%;
+    content:"";
+}
+.admin-login-page .login-logo {
+    width:82px;
+    height:82px;
+    border-radius:21px;
+}
+.admin-login-page .login-visual-eyebrow,
+.admin-login-page .login-eyebrow {
+    margin:0;
+    color:#7bbaff;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.5px;
+}
+.admin-login-page .login-visual-title {
+    max-width:390px;
+    margin:-12px 0 -12px;
+    color:#fff;
+    font:800 clamp(28px,3vw,38px)/1.18 Manrope,sans-serif;
+    letter-spacing:-1.3px;
+}
+.admin-login-page .login-visual-copy {
+    max-width:360px;
+    color:rgba(239,246,255,.8);
+    text-align:left;
+    font-size:13px;
+}
+.admin-login-page .login-card {
+    grid-column:2;
+    grid-row:1;
+    padding:clamp(38px,5vw,68px);
+}
+.admin-login-page .login-eyebrow {
+    color:#2870ce;
+}
+.admin-login-page .login-card h1 {
+    margin:12px 0 9px;
+    font-size:clamp(28px,3vw,34px);
+    letter-spacing:-1.2px;
+}
+.admin-login-page .login-description {
+    margin-bottom:30px;
+}
+.admin-login-page .login-form .field {
+    margin-bottom:21px;
+}
+.admin-login-page .login-form .field input {
+    min-height:52px;
+    background:#fff;
+}
+.admin-login-page .login-submit {
+    min-height:52px;
+    margin-top:5px;
+}
+.admin-login-page .login-forgot-link {
+    margin-top:13px;
+}
+@media(max-width:850px) {
+    .login-page.admin-panel .page-shell {
+        padding:24px;
+    }
+    .admin-login-page .login-layout {
+        min-height:0;
+        grid-template-columns:minmax(0,1fr);
+    }
+    .admin-login-page .login-visual {
+        display:none;
+    }
+    .admin-login-page .login-card {
+        grid-column:1;
+        grid-row:1;
+    }
+}
+@media(max-width:560px) {
+    .login-page.admin-panel .page-shell {
+        padding:12px;
+    }
+    .admin-login-page .login-card {
+        padding:30px 24px;
+    }
+}
+.admin-auth-page .page-shell {
+    display:flex;
+    width:min(760px,100%);
+    min-height:calc(100vh - 66px);
+    flex-direction:column;
+    justify-content:center;
+    padding:48px 32px;
+}
+.admin-auth-page .section-heading {
+    margin:0 0 24px;
+}
+.admin-auth-page .section-heading h1 {
+    font-size:clamp(28px,3vw,34px);
+}
+.admin-auth-page .form {
+    width:100%;
+    padding:30px;
+    border:1px solid #e4eaf2;
+    border-radius:18px;
+    background:#fff;
+    box-shadow:0 18px 48px rgba(20,45,79,.09);
+}
+.admin-auth-page .form .btn {
+    min-height:48px;
+}
+.admin-auth-page .notice,
+.admin-auth-page .login-register {
+    width:100%;
+}
+.admin-auth-page .login-register {
+    margin-top:20px;
+    text-align:left;
+}
+.admin-auth-page .footer {
+    display:none;
+}
+@media(max-width:560px) {
+    .admin-auth-page .page-shell {
+        min-height:100vh;
+        padding:30px 18px;
+    }
+    .admin-auth-page .form {
+        padding:22px;
+    }
+}

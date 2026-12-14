@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../../app/layout.php';
 
+$isAdminAuthFlow = ($_GET['role'] ?? $_POST['role'] ?? '') === 'admin';
 $csrfSessionKey = 'password_reset_request_csrf';
 if (empty($_SESSION[$csrfSessionKey]) || !is_string($_SESSION[$csrfSessionKey])) {
     $_SESSION[$csrfSessionKey] = bin2hex(random_bytes(32));
@@ -90,7 +91,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     $resetUrl = $baseUrl
                         . '/public/auth/reset-password.php?token='
-                        . rawurlencode($token);
+                        . rawurlencode($token)
+                        . ($isAdminAuthFlow ? '&role=admin' : '');
                     $subject = 'Reset kata sandi Jasa Kita';
                     $message = "Kami menerima permintaan untuk mengatur ulang kata sandi akun Jasa Kita Anda.\r\n\r\n"
                         . "Buka tautan berikut dalam satu jam untuk membuat kata sandi baru:\r\n"
@@ -115,7 +117,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $_SESSION['password_reset_notice'] =
                     'Jika email tersebut terdaftar, tautan reset akan dikirim. Periksa folder Spam; jika tidak menerima email, hubungi administrator.';
-                header('Location: /public/auth/forgot-password.php');
+                header(
+                    'Location: /public/auth/forgot-password.php'
+                    . ($isAdminAuthFlow ? '?role=admin' : '')
+                );
                 exit;
             }
         } catch (PDOException $exception) {
@@ -125,7 +130,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-page_start('Lupa kata sandi', 'guest');
+page_start(
+    'Lupa kata sandi',
+    $isAdminAuthFlow ? 'admin' : 'guest',
+    '',
+    $isAdminAuthFlow ? 'admin-auth-page' : ''
+);
 section_heading(
     'BANTUAN AKUN',
     'Lupa kata sandi?',
@@ -153,6 +163,8 @@ section_heading(
     <button class="btn btn-primary" type="submit">Kirim tautan reset</button>
 </form>
 <p class="login-register">
-    <a href="/public/auth/login.php">Kembali ke halaman Masuk</a>
+    <a href="<?= $isAdminAuthFlow
+        ? '/public/auth/login.php?role=admin'
+        : '/public/auth/login.php' ?>">Kembali ke halaman Masuk</a>
 </p>
 <?php page_end(); ?>

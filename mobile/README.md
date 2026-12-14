@@ -20,6 +20,7 @@ Portal Admin lokal berjalan pada alamat dan sesi yang berbeda dari website Pelan
 3. Buka `http://localhost:8001/`; alamat ini akan mengarahkan ke login Admin.
 
 Portal Admin menggunakan kode dan database MySQL yang sama, tetapi sesi login terpisah. Router Admin hanya membuka halaman Admin, login/pemulihan akun, serta aset yang diperlukan; halaman Pengunjung, Pelanggan, dan Provider tidak tersedia dari port Admin.
+Halaman Data Pesanan membaca pesanan dari tabel `orders`; catatan tindak lanjut Admin disimpan pada tabel `admin_order_notes` yang dibuat oleh `database/schema.sql`.
 
 ## Pemulihan kata sandi
 Halaman **Lupa kata sandi?** mengirim tautan reset satu kali yang berlaku selama satu jam. Setelah memperbarui proyek, import ulang `database/schema.sql` di phpMyAdmin agar tabel `password_resets`, kolom profil usaha, dan 10 kategori layanan tersedia; perubahan skema menggunakan perintah yang aman dijalankan kembali.

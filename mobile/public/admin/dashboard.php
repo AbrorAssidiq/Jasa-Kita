@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../app/layout.php';
+require_once __DIR__ . '/../../app/admin_helpers.php';
 require_role('admin');
 page_start('Dashboard Admin', 'admin', 'Dashboard');
 
@@ -78,14 +79,6 @@ foreach ($monthlyOrders as $monthData) {
     $largestMonthlyOrderCount = max($largestMonthlyOrderCount, $monthData['count']);
 }
 
-$orderStatusLabels = [
-    'waiting_provider' => ['Menunggu', 'is-warning'],
-    'accepted' => ['Diterima', ''],
-    'in_progress' => ['Dikerjakan', ''],
-    'completed' => ['Selesai', 'is-done'],
-    'cancelled' => ['Dibatalkan', 'is-closed'],
-    'rejected' => ['Ditolak', 'is-closed'],
-];
 ?>
 <div class="admin-dashboard">
     <header class="admin-dashboard-heading">
@@ -190,7 +183,7 @@ $orderStatusLabels = [
                 <div class="admin-recent-list">
                     <?php foreach ($recentOrders as $order): ?>
                         <?php
-                        [$statusLabel, $statusClass] = $orderStatusLabels[$order['status']] ?? ['Dalam proses', ''];
+                        [$statusLabel, $statusClass] = admin_order_status_presentation((string) $order['status']);
                         $createdAt = strtotime($order['created_at']);
                         ?>
                         <a class="admin-recent-item" href="/public/admin/detail-pesanan.php?id=<?= (int) $order['id'] ?>">
