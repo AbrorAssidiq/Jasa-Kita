@@ -1,6 +1,10 @@
 import Link from "next/link";
 import type { CatalogCategory } from "@/lib/data/catalog";
 
+const categoryHrefs: Record<string, string> = {
+  "rumah-bangunan": "/kategori/rumah-bangunan",
+};
+
 const categoryPaths: Record<string, string> = {
   "rumah-bangunan":
     "m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -30,7 +34,10 @@ export function CategoryGrid({
       {categories.map((category) => (
         <Link
           className="home-category"
-          href={`/layanan?category=${encodeURIComponent(category.slug)}`}
+          href={
+            categoryHrefs[category.slug] ??
+            `/layanan?category=${encodeURIComponent(category.slug)}`
+          }
           key={category.id}
         >
           <span className="home-category-icon">

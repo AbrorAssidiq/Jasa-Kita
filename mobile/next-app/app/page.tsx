@@ -1,21 +1,29 @@
-import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 
 import { CategoryGrid } from "@/components/category-grid";
-import { HomeServiceList } from "@/components/home-service-list";
+import { HomeHero } from "@/components/home-hero";
+import { HomeHowItWorks } from "@/components/home-how-it-works";
+import { HomeProviderCta } from "@/components/home-provider-cta";
+import { HomeTestimonials } from "@/components/home-testimonials";
 import { PageFrame } from "@/components/page-frame";
-import { getCatalog } from "@/lib/data/catalog";
+import { TopProviderList } from "@/components/top-provider-list";
 import { previewCategories } from "@/lib/constants/categories";
+import { getCatalog } from "@/lib/data/catalog";
+import { getPublicReviews } from "@/lib/data/reviews";
 
 export const instant = false;
 
 export default async function Home() {
   await connection();
-  const catalog = await getCatalog("", "");
+  const [catalog, reviews] = await Promise.all([
+    getCatalog("", ""),
+    getPublicReviews(3),
+  ]);
   const categories =
     catalog.status === "ready" ? catalog.categories : previewCategories;
   const services = catalog.status === "ready" ? catalog.services : [];
+  const previewCatalog = catalog.status === "unconfigured";
 
   return (
     <PageFrame role="guest" pageClass="guest-home-page" active="Beranda">
@@ -45,52 +53,7 @@ export default async function Home() {
           </div>
         ) : null}
 
-        <form className="home-search" action="/layanan" role="search">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-4-4" />
-          </svg>
-          <input
-            type="search"
-            name="q"
-            placeholder="Contoh: servis AC, katering, pindahan"
-            aria-label="Cari layanan jasa"
-          />
-          <button
-            className="home-search-button"
-            type="submit"
-            aria-label="Cari layanan"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 12h14 M13 6l6 6-6 6" />
-            </svg>
-          </button>
-        </form>
-
-        <section className="home-promo">
-          <div className="home-promo-copy">
-            <span>PILIH SESUAI KEBUTUHAN</span>
-            <h2>Cari jasa yang tepat, dengan harga jelas.</h2>
-            <p>
-              Bandingkan jenis layanan, area penyedia, dan harga awal sebelum
-              memilih.
-            </p>
-            <Link className="home-promo-cta" href="/layanan">
-              Lihat semua layanan
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12h14 M13 6l6 6-6 6" />
-              </svg>
-            </Link>
-          </div>
-          <Image
-            className="home-promo-image"
-            src="/assets/img/hero-transparent.png"
-            alt=""
-            width={280}
-            height={187}
-            loading="eager"
-          />
-        </section>
+        <HomeHero />
 
         <section
           className="home-section"
@@ -116,18 +79,28 @@ export default async function Home() {
         >
           <div className="home-section-heading">
             <div>
-              <span className="home-eyebrow">LAYANAN AKTIF</span>
-              <h2 id="guest-home-providers-title">Layanan dari penyedia</h2>
+              <span className="home-eyebrow">PENYEDIA PILIHAN</span>
+              <h2 id="guest-home-providers-title">Penyedia jasa terbaik</h2>
             </div>
             <Link href="/layanan">
               Lihat semua <span aria-hidden="true">›</span>
             </Link>
           </div>
-          <HomeServiceList
+          <TopProviderList
             services={services}
             unavailable={catalog.status !== "ready"}
+            preview={previewCatalog}
           />
         </section>
+
+        <HomeHowItWorks />
+
+        <HomeTestimonials
+          reviews={reviews.reviews}
+          preview={reviews.status === "unconfigured"}
+        />
+
+        <HomeProviderCta />
 
         <section className="home-trust" aria-label="Keunggulan Jasa Kita">
           <div className="home-trust-item">

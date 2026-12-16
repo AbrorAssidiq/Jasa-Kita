@@ -17,6 +17,8 @@ export type CatalogService = {
   title: string;
   description: string | null;
   base_price: number;
+  rating_average: number | null;
+  review_count: number;
   provider: {
     id: string;
     display_name: string;
@@ -94,6 +96,11 @@ export async function getCatalog(
     title: row.title,
     description: row.description,
     base_price: row.base_price,
+    rating_average:
+      row.rating_average === null || row.rating_average === undefined
+        ? null
+        : Number(row.rating_average),
+    review_count: Number(row.review_count ?? 0),
     provider: {
       id: row.provider_id,
       display_name: row.display_name,
@@ -145,5 +152,12 @@ export async function getService(id: string): Promise<ServiceResult> {
     return { status: "not_found" };
   }
 
-  return { status: "ready", service: data };
+  return {
+    status: "ready",
+    service: {
+      ...data,
+      rating_average: null,
+      review_count: 0,
+    },
+  };
 }

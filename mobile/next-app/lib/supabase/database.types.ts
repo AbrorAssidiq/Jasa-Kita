@@ -226,6 +226,61 @@ export type Database = {
           },
         ];
       };
+      reviews: {
+        Row: {
+          id: string;
+          order_id: string;
+          customer_id: string;
+          provider_id: string;
+          rating: number;
+          comment: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          order_id: string;
+          customer_id: string;
+          provider_id: string;
+          rating: number;
+          comment?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          order_id?: string;
+          customer_id?: string;
+          provider_id?: string;
+          rating?: number;
+          comment?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "reviews_order_id_fkey";
+            columns: ["order_id"];
+            isOneToOne: true;
+            referencedRelation: "orders";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "reviews_customer_id_fkey";
+            columns: ["customer_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "reviews_provider_id_fkey";
+            columns: ["provider_id"];
+            isOneToOne: false;
+            referencedRelation: "providers";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Views: Record<string, never>;
     Functions: {
@@ -245,7 +300,23 @@ export type Database = {
           provider_location: string | null;
           category_name: string | null;
           category_slug: string | null;
+          rating_average: number | null;
+          review_count: number;
           total_count: number;
+        }[];
+      };
+      list_public_reviews: {
+        Args: {
+          p_limit?: number;
+        };
+        Returns: {
+          id: string;
+          provider_id: string;
+          provider_name: string;
+          reviewer_name: string;
+          rating: number;
+          comment: string;
+          created_at: string;
         }[];
       };
     };

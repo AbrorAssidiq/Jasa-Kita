@@ -23,6 +23,7 @@ Open `http://localhost:3000`.
 Preview routes:
 
 - Guest and customer: `/`, `/layanan`, `/pelanggan`.
+- Rumah & Bangunan provider directory: `/kategori/rumah-bangunan`.
 - Provider: `/provider` (sign-in preview: `/provider/masuk`).
 - Admin: `/admin` (sign-in preview: `/admin/masuk`).
 
@@ -31,6 +32,8 @@ Preview routes:
 The Next.js app now includes:
 
 - Public catalog with category and keyword filters, and service details.
+- Homepage with hero search, featured providers and ratings, a three-step
+  guide, customer testimonials, and a provider call to action.
 - Customer registration and sign-in using Supabase Auth.
 - Customer dashboard, profile editing, order requests, and order history.
 - Provider dashboard and the PHP Provider page set, including orders, services,
@@ -38,11 +41,14 @@ The Next.js app now includes:
 - Admin dashboard and the PHP Admin page set, including orders, users, providers,
   services, transactions, refunds, reports, and settings.
 - PostgreSQL schema and Row Level Security policies in
-  `supabase/migrations/202606120001_guest_customer.sql`.
+  `supabase/migrations/202606120001_guest_customer.sql` and
+  `supabase/migrations/202606120002_reviews_and_ratings.sql`.
 
 No sample provider, service, or customer data is presented as live data. The
 catalog will show an empty state until approved providers and active services
-exist in Supabase. Guest and customer screens reuse the PHP app's visual
+exist in Supabase. When Supabase is not configured, the homepage shows
+provider and testimonial samples that are labelled "Contoh" so the layout can
+be reviewed without being mistaken for live data. Guest and customer screens reuse the PHP app's visual
 system; Provider and Admin screens reuse their PHP visual styles. Until those
 workflows are connected to a backend, their lists and metrics remain empty and
 their write actions are disabled. Customer auth forms also remain disabled
@@ -53,7 +59,8 @@ only and do not authenticate users.
 
 1. Create a Supabase project and open its SQL Editor.
 2. Run the SQL in
-   `supabase/migrations/202606120001_guest_customer.sql`.
+   `supabase/migrations/202606120001_guest_customer.sql`, then
+   `supabase/migrations/202606120002_reviews_and_ratings.sql`.
 3. Copy `.env.example` to `.env.local`.
 4. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
    using the project URL and publishable key from Supabase. A legacy anon key

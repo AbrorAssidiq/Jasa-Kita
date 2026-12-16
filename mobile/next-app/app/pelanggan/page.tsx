@@ -3,10 +3,15 @@ import { connection } from "next/server";
 
 import { CategoryGrid } from "@/components/category-grid";
 import { CustomerGate } from "@/components/customer-gate";
-import { HomeServiceList } from "@/components/home-service-list";
+import { HomeHero } from "@/components/home-hero";
+import { HomeHowItWorks } from "@/components/home-how-it-works";
+import { HomeProviderCta } from "@/components/home-provider-cta";
+import { HomeTestimonials } from "@/components/home-testimonials";
 import { PageFrame } from "@/components/page-frame";
+import { TopProviderList } from "@/components/top-provider-list";
 import { getCatalog } from "@/lib/data/catalog";
 import { getCustomerContext, getCustomerOrders } from "@/lib/data/customer";
+import { getPublicReviews } from "@/lib/data/reviews";
 import { previewCategories } from "@/lib/constants/categories";
 
 export const instant = false;
@@ -45,10 +50,14 @@ export default async function CustomerDashboardPage() {
       order.status === "accepted" ||
       order.status === "in_progress",
   );
-  const catalog = await getCatalog("", "");
+  const [catalog, reviews] = await Promise.all([
+    getCatalog("", ""),
+    getPublicReviews(3),
+  ]);
   const categories =
     catalog.status === "ready" ? catalog.categories : previewCategories;
   const services = catalog.status === "ready" ? catalog.services : [];
+  const previewCatalog = catalog.status === "unconfigured";
 
   return (
     <PageFrame
@@ -99,21 +108,7 @@ export default async function CustomerDashboardPage() {
           </div>
         ) : null}
 
-        <form className="home-search" action="/layanan" role="search">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-4-4" />
-          </svg>
-          <input
-            type="search"
-            name="q"
-            placeholder="Contoh: servis AC, katering, pindahan"
-            aria-label="Cari layanan jasa"
-          />
-          <button className="home-search-action" type="submit">
-            Cari
-          </button>
-        </form>
+        <HomeHero />
 
         {preview ? (
           <section className="customer-next-step">
@@ -173,15 +168,49 @@ export default async function CustomerDashboardPage() {
 
         <section className="home-section" aria-labelledby="home-providers-title">
           <div className="home-section-heading">
-            <h2 id="home-providers-title">Layanan dari penyedia</h2>
+            <div>
+              <span className="home-eyebrow">PENYEDIA PILIHAN</span>
+              <h2 id="home-providers-title">Penyedia jasa terbaik</h2>
+            </div>
             <Link href="/layanan">
               Lihat semua <span aria-hidden="true">›</span>
             </Link>
           </div>
-          <HomeServiceList
+          <TopProviderList
             services={services}
             unavailable={catalog.status !== "ready"}
+            preview={previewCatalog}
           />
+        </section>
+
+        <HomeHowItWorks />
+
+        <HomeTestimonials
+          reviews={reviews.reviews}
+          preview={reviews.status === "unconfigured"}
+        />
+
+        <HomeProviderCta />
+
+        <section className="home-trust" aria-label="Keunggulan Jasa Kita">
+          <div className="home-trust-item">
+            <span className="home-trust-icon" aria-hidden="true">
+              ✓
+            </span>
+            <span>Akun penyedia disetujui</span>
+          </div>
+          <div className="home-trust-item">
+            <span className="home-trust-icon" aria-hidden="true">
+              ◉
+            </span>
+            <span>Harga awal ditampilkan</span>
+          </div>
+          <div className="home-trust-item">
+            <span className="home-trust-icon" aria-hidden="true">
+              ⌖
+            </span>
+            <span>Pilihan kategori jelas</span>
+          </div>
         </section>
       </div>
     </PageFrame>
